@@ -10,8 +10,8 @@
       "trajectory_sha256": "beec06496cb117949a56c7c8b40942fc292cb73426884b416858635d9a038369"
     }
   ],
-  "checkpoint": "checkpoint/candidate.npz",
-  "checkpoint_sha256": "50f586ba1dcc37c2eb29b941a877c845355d5326650c38250ad5b6955aeecafa",
+  "checkpoint": "checkpoint/arcfly-tr87-checkpoint.npz",
+  "checkpoint_sha256": "e2cd1e27eac1bfca4f2327e89e04e1d1e18473f71be52cebf260b93f0a9e9d1c",
   "files": [
     {
       "path": "flywirehead/__init__.py",

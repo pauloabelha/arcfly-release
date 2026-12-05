@@ -27,7 +27,7 @@ The model retains neural state between moves and levels. A fixed decoder reads d
 
 ## Check it
 
-This is a **source release**. It includes the spiking runtime, the offline ARC SDK adapter, tests, and hashes for the expected TR87 trajectory. The frozen checkpoint is not bundled, so the full demo cannot be reproduced from a clone alone.
+This is a **source release**. It includes the spiking runtime, the offline ARC SDK adapter, tests, and hashes for the expected TR87 trajectory. The frozen checkpoint is a separate release asset, not a Git-tracked file. A source clone alone does not include the weights.
 
 On Linux/WSL with Python 3.12, `uv`, and a C++17 compiler:
 
@@ -50,14 +50,14 @@ To prepare the exact inputs:
 
 The preparation commands check the graph arrays and the TR87 source hashes. Game preparation uses the official ARC SDK; use your own `ARC_API_KEY` only if anonymous access is unavailable. If you already have the exact game locally, use `--environments PATH`.
 
-If you have the frozen `candidate.npz` identified in [release-lock.json](release-lock.json), place it in `checkpoint/`. Then run:
+Once the frozen `arcfly-tr87-checkpoint.npz` is attached on the [Releases page](https://github.com/pauloabelha/arcfly-release/releases), save it as `checkpoint/arcfly-tr87-checkpoint.npz`. Its exact checksum is pinned in [release-lock.json](release-lock.json). Then run:
 
 ```bash
 .venv/bin/python scripts/reproduce_tr87.py --verify-only
 .venv/bin/python scripts/reproduce_tr87.py --out runs/tr87-check
 ```
 
-The runner executes in offline mode. It checks the checkpoint digest, one neural reset, unchanged weights, and a digest of the resulting actions, frames, ticks and spike counts. The expected result is **two capped levels in 39 decisions**. This standalone path has not yet been checked with a fresh native rollout. A separate environment check through the new SDK adapter matched the frame hashes for all 39 archived actions; that exercised the adapter, not the policy.
+The runner executes in offline mode. It checks the checkpoint digest, one neural reset, unchanged weights, and a digest of the resulting actions, frames, ticks and spike counts. The expected result is **two capped levels in 39 decisions**. A fresh native rollout matched all 39 decisions, including frame hashes, neural ticks and spike counts, with both the original checkpoint and the release copy. [Read the verification note](docs/TR87-VERIFICATION.md). AR25 and FT09 were not rerun in this release check.
 
 ## Credits
 
