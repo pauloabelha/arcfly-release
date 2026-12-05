@@ -1,0 +1,3 @@
+numpy==2.4.6
+arc-agi==0.9.9
+arcengine==0.9.3

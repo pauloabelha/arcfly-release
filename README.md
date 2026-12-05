@@ -10,6 +10,17 @@ An engineered projection turns each game frame into input currents. The recurren
 
 This tests whether a fitted circuit can execute the policy. It doesn’t show that the native wiring is better than a rewired control, that the controller transfers to unfamiliar games, or that it earns an official ARC-AGI-3 score.
 
-This is the project and demo page. It doesn’t yet include a runnable release.
+## Source preview
+
+The [offline ARC SDK adapter](research/official_arc_sdk.py) reads the settled game frame and legal actions. Its [tests](tests/test_official_arc_sdk.py) use mock game responses, so they require no game files, credentials or connectome data:
+
+```sh
+python -m pip install -r requirements-adapter.txt
+python -m unittest discover -s tests -p test_official_arc_sdk.py
+```
+
+The adapter was also checked against the exact TR87 public game version: replaying 39 archived actions matched the stored frame hashes and advanced two levels. That check exercised the environment and adapter, not the fly controller.
+
+This preview does not include the spiking runtime, frozen checkpoint or game files, so it cannot reproduce the full demonstration on its own.
 
 [ARC-AGI-3](https://arcprize.org/arc-agi/3) · [MaleCNS paper](https://doi.org/10.1016/j.cell.2026.08.015) · [VisHarness, source of the starting demonstrations](https://ming-zch.github.io/visharness/)
