@@ -1,0 +1,3 @@
+# Native continuous evaluator imports fitting helpers that require SciPy.
+-r arc-requirements.lock.txt
+scipy==1.18.1
