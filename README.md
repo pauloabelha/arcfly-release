@@ -1,8 +1,10 @@
 # ARC-Fly 🪰
 
-I wanted to see whether a policy fitted into a fruit fly’s wiring could play ARC-AGI-3 from pixels. I used a recurrent spiking model of the [MaleCNS connectome](https://male-cns.janelia.org/), with weights fitted offline and frozen during play.
+**Can a policy fitted into a fruit fly’s wiring play ARC-AGI-3 from pixels?**
 
-**[Watch the 79-second demo](https://x.com/pauloabelha/status/2105741839089139847)** · [Read the code](research/continuous_relay.py) · [Try the checks](#check-it)
+I tried it with a recurrent spiking model of the [MaleCNS connectome](https://male-cns.janelia.org/). Fit the weights offline, freeze them, and see what the circuit does when it sees the game.
+
+**[Watch the 79-second demo](https://x.com/pauloabelha/status/2105741839089139847)** · [How it works](#what-the-fly-does) · [Check it](#check-it)
 
 | Fitted public game | Levels cleared | Decisions |
 | --- | ---: | ---: |
@@ -20,6 +22,8 @@ Current 64 × 64 frame → engineered input currents → recurrent spikes
 ```
 
 The model retains neural state between moves and levels. A fixed decoder reads designated output spikes to choose a button or click. At play time the policy gets the current frame and legal actions; no LLM selects moves. Offline fitting used demonstrations and additional generated examples for the same games. The model uses MaleCNS wiring, but its inputs, output interface, and fitted weights are engineered. I haven’t tested whether the actual wiring beats a matched rewired graph. These are fitted-game results, not transfer or an official ARC score.
+
+[Follow one decision through the code →](docs/METHOD.md#where-to-look-in-the-code)
 
 ## Check it
 
